@@ -45,8 +45,14 @@ const nextConfig: NextConfig = {
       { source: "/api/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
     ];
   },
+  async redirects() {
+    return [{ source: "/legacy/index.html", destination: "/", permanent: false }];
+  },
   async rewrites() {
-    return [{ source: "/.well-known/security.txt", destination: "/security.txt" }];
+    return [
+      { source: "/", destination: "/legacy/index.html" },
+      { source: "/.well-known/security.txt", destination: "/security.txt" },
+    ];
   },
 };
 
