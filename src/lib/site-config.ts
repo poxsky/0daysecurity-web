@@ -31,7 +31,7 @@ export const siteConfig = {
     "0DAY Security: Offensive security firm led by Anmol Singh Rajput. 10+ CVEs, 100+ Hall of Fame recognitions (Google, Webflow, YesWeHack), VAPT, Red Teaming, Cloud Security & CERT-In compliance audits.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://0daysecurity.tech").replace(/\/+$/, ""),
   phone: { display: "+91 73094 35990", href: "tel:+917309435990" },
-  email: "anmol@0daysecurity.tech",
+  email: "anmol.researcher@gmail.com",
   emailSubject: "0DAY Security Quote Request",
   referencePrefix: "0DAY",
   terminalHost: "0day",
@@ -42,7 +42,7 @@ export const siteConfig = {
     headline: "Cybersecurity Researcher | 10+ CVEs | 100+ HoF | THM Top 20 | Pwn.college Expert",
     bio: "Independent Security Researcher specializing in Web, API, and Application Security. Discovered multiple zero-days and critical authentication/RCE flaws across enterprise systems.",
     linkedin: "https://www.linkedin.com/in/anmol-singh-rajput/",
-    email: "anmol@0daysecurity.tech",
+    email: "anmol.researcher@gmail.com",
     directEmail: "anmol.researcher@gmail.com",
     speaking: "Speaker at Hack The Box (HTB) Mumbai",
     achievements: [

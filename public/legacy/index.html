@@ -13198,7 +13198,10 @@ html {
       html{scroll-behavior:smooth}
       @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
     
-      /* Service tabs: smooth animated entry + hover lift */
+      
+      /* Header wordmark: keep it small next to the nav links (theme JS sets it to 4rem at the top) */
+      .navbar-brand > .logo { font-size: 1.5rem !important; line-height: 1 !important; }
+/* Service tabs: smooth animated entry + hover lift */
       .tab-pane.active { animation: tabFadeUp .45s ease both; }
       @keyframes tabFadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
       .tab-style-07 .feature-box { transition: transform .25s ease, box-shadow .25s ease; }
@@ -17455,6 +17458,34 @@ function hashCode (s) {
       if (status) { status.textContent = 'Could not send. Please try again or email us directly.'; status.style.color = '#ff6b6b'; }
     });
   });
+})();
+</script>
+
+<script>
+(function () {
+  // Service tabs: this page does not load Bootstrap's tab JS, so switch panes ourselves.
+  function activateTab(link, updateHash) {
+    var target = link.getAttribute('href');
+    if (!target || target.charAt(0) !== '#') return false;
+    var pane = document.querySelector(target);
+    if (!pane) return false;
+    var nav = link.closest('ul');
+    if (nav) { nav.querySelectorAll('.nav-link').forEach(function (l) { l.classList.remove('active'); }); }
+    link.classList.add('active');
+    var content = pane.closest('.tab-content');
+    if (content) { content.querySelectorAll('.tab-pane').forEach(function (p) { p.classList.remove('show', 'active'); }); }
+    pane.classList.add('show', 'active');
+    if (window.jQuery) { window.jQuery(link).trigger('shown.bs.tab'); }
+    if (updateHash && history.replaceState) { history.replaceState(null, '', target); }
+    return true;
+  }
+  document.querySelectorAll('a[data-bs-toggle="tab"]').forEach(function (link) {
+    link.addEventListener('click', function (e) { e.preventDefault(); activateTab(link, true); });
+  });
+  if (location.hash) {
+    var initial = document.querySelector('a[data-bs-toggle="tab"][href="' + location.hash + '"]');
+    if (initial) { activateTab(initial, false); }
+  }
 })();
 </script>
 
