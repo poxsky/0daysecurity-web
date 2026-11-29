@@ -130,8 +130,10 @@ export default async function AdminPage({
                 key={card.label}
                 href={filterHref(filters, { status: card.status, page: 1 })}
                 aria-current={active ? "page" : undefined}
-                className={`border p-4 transition ${
-                  active ? "border-brand/70 bg-brand/[0.07]" : "border-white/10 bg-white/[0.02] hover:border-white/25"
+                className={`border p-4 transition duration-300 hover:-translate-y-0.5 ${
+                  active
+                    ? "border-brand/70 bg-brand/[0.07] shadow-[0_8px_30px_rgba(192,0,240,0.15)]"
+                    : "border-white/10 bg-white/[0.02] hover:border-brand/40 hover:bg-brand/[0.04]"
                 }`}
               >
                 <span className="block font-mono text-[11px] uppercase tracking-[0.12em] text-zinc-500">{card.label}</span>

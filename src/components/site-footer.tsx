@@ -7,14 +7,29 @@ const companyLinks = [
   { href: "/services", label: "Capabilities Directory (36+ Domains)" },
   { href: "/research", label: "Research & Track Record" },
   { href: "/research#founder", label: "Leadership Dossier" },
-  { href: "/#about", label: "About us" },
+  { href: "/#services", label: "Services overview" },
   { href: "/privacy", label: "Privacy notice" },
 ];
+
+/**
+ * Where each footer service link lands in the capabilities directory when there is no
+ * in-page tab switcher (inner pages). On the homepage, `onService` switches tabs instead.
+ */
+const serviceAnchors: Record<string, string> = {
+  vapt: "web-api-pentest",
+  "red-teaming": "red-purple-team",
+  "application-security": "cloud-security-assessment",
+  grc: "grc-consulting",
+  "government-audits": "compliance-gap-assessment",
+  "security-training": "security-awareness-phishing",
+  vciso: "risk-assessment-modeling",
+};
 
 type SiteFooterProps = {
   onQuote: () => void;
   onTerminal: () => void;
-  onService: (id: string) => void;
+  /** Homepage only: switch the services tab in place. Inner pages deep-link to /services instead. */
+  onService?: (id: string) => void;
 };
 
 export function SiteFooter({ onQuote, onTerminal, onService }: SiteFooterProps) {
@@ -56,15 +71,19 @@ export function SiteFooter({ onQuote, onTerminal, onService }: SiteFooterProps) 
             <ul>
               {services.map((service) => (
                 <li key={service.id}>
-                  <a
-                    href={`#${service.id}`}
-                    onClick={(event) => {
-                      event.preventDefault();
-                      onService(service.id);
-                    }}
-                  >
-                    {service.short}
-                  </a>
+                  {onService ? (
+                    <a
+                      href={`#${service.id}`}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        onService(service.id);
+                      }}
+                    >
+                      {service.short}
+                    </a>
+                  ) : (
+                    <a href={`/services#${serviceAnchors[service.id] ?? ""}`}>{service.short}</a>
+                  )}
                 </li>
               ))}
               <li style={{ marginTop: "10px", paddingTop: "8px", borderTop: "1px solid #1c1c1c" }}>

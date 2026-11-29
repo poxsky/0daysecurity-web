@@ -21,7 +21,7 @@ export default async function AdminLoginPage() {
         <a href="/" className="font-logo text-2xl font-bold tracking-tight">
           {siteConfig.name}
         </a>
-        <div className="mt-6 border border-white/10 bg-[#111012]/90 p-7 shadow-2xl sm:p-9">
+        <div className="admin-in mt-6 border border-white/10 bg-[#111012]/90 p-7 shadow-[0_24px_90px_rgba(192,0,240,0.16)] sm:p-9">
           <p className="font-mono text-[11px] tracking-[0.18em] text-brand">RESTRICTED AREA</p>
           <h1 className="mt-3 font-display text-3xl font-bold uppercase tracking-tight">Leads dashboard</h1>
           <p className="mt-2 text-sm leading-6 text-zinc-400">

@@ -16,13 +16,22 @@ export function QuoteDialog({ open, service, onClose }: QuoteDialogProps) {
   const [error, setError] = useState("");
   const [reference, setReference] = useState("");
 
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
+  // Reset the form state each time the dialog is (re)opened, during render — the React-endorsed
+  // alternative to calling setState inside an effect.
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
     if (open) {
       setStatus("idle");
       setError("");
       setReference("");
+    }
+  }
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (open) {
       dialog.querySelector("form")?.reset();
       if (!dialog.open) dialog.showModal();
     } else if (dialog.open) {

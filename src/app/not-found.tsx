@@ -34,10 +34,16 @@ export default function NotFound() {
             Back to home <span aria-hidden="true">↗</span>
           </Link>
           <Link
-            href="/#services"
+            href="/services"
             className="border-b border-white/35 pb-1 font-mono text-sm text-zinc-300 transition hover:border-brand hover:text-brand"
           >
             Explore services
+          </Link>
+          <Link
+            href="/research"
+            className="border-b border-white/35 pb-1 font-mono text-sm text-zinc-300 transition hover:border-brand hover:text-brand"
+          >
+            Research & CVEs
           </Link>
         </div>
       </div>

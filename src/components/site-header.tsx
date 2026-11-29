@@ -1,25 +1,23 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { siteConfig } from "@/lib/site-config";
 
+// Only link to pages and sections that really exist: the homepage (with its #services
+// and #quote anchors), the capabilities directory, the research dossier and privacy.
 const navLinks = [
-  { id: "services", label: "Capabilities", href: "/services" },
+  { id: "home", label: "Home", href: "/" },
+  { id: "services", label: "Services", href: "/services" },
   { id: "research", label: "Research & CVEs", href: "/research" },
-  { id: "process", label: "Process", href: "/#process" },
-  { id: "why-us", label: "Why us", href: "/#why-us" },
-  { id: "faq", label: "FAQ", href: "/#faq" },
-  { id: "contact", label: "Contact", href: "/#contact" },
+  { id: "contact", label: "Contact", href: "/#quote" },
 ];
 const menuLinks = [
   { id: "home", label: "Home", href: "/" },
+  { id: "services-overview", label: "Services Overview", href: "/#services" },
   { id: "services", label: "All Capabilities (36+ Domains)", href: "/services" },
   { id: "research", label: "Research Dossier & CVEs", href: "/research" },
-  { id: "about", label: "About & Leadership", href: "/#about" },
-  { id: "process", label: "How We Work", href: "/#process" },
-  { id: "why-us", label: "Why Us", href: "/#why-us" },
-  { id: "faq", label: "FAQ", href: "/#faq" },
-  { id: "contact", label: "Contact & Scoping", href: "/#contact" },
+  { id: "privacy", label: "Privacy Notice", href: "/privacy" },
 ];
 const SECTION_IDS = ["home", "services", "research", "clients", "about", "process", "why-us", "faq", "cta", "contact"];
 
@@ -31,7 +29,21 @@ export function SiteHeader({ onQuote }: { onQuote: () => void }) {
   const [section, setSection] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDialogElement>(null);
-  const active = atBottom ? "contact" : section;
+  const pathname = usePathname() ?? "/";
+  // On inner pages the current page decides which link is highlighted; on the homepage
+  // the section in view does (falling back to Contact at the very bottom).
+  const active =
+    pathname === "/services"
+      ? "services"
+      : pathname === "/research"
+        ? "research"
+        : pathname === "/privacy"
+          ? "privacy"
+          : pathname === "/"
+            ? atBottom
+              ? "contact"
+              : section
+            : section;
 
   // Header state follows the scroll position, measured at most once per frame.
   useEffect(() => {
@@ -92,7 +104,7 @@ export function SiteHeader({ onQuote }: { onQuote: () => void }) {
   return (
     <>
       <header className={`site-header${scrolled ? " is-scrolled" : ""}${hidden && !menuOpen ? " is-hidden" : ""}`}>
-        <a className="brand" href="#top" aria-label={`${siteConfig.name} home`}>
+        <a className="brand" href="/" aria-label={`${siteConfig.name} home`}>
           {siteConfig.name}
         </a>
         <nav className="site-nav" aria-label="Primary">
@@ -127,7 +139,7 @@ export function SiteHeader({ onQuote }: { onQuote: () => void }) {
 
       <dialog ref={menuRef} className="menu-dialog" aria-label="Menu" onClose={() => setMenuOpen(false)} data-lenis-prevent>
         <div className="menu-top">
-          <a className="brand" href="#top" onClick={closeMenu}>
+          <a className="brand" href="/" onClick={closeMenu}>
             {siteConfig.name}
           </a>
           <button type="button" className="menu-close" onClick={closeMenu} aria-label="Close menu">
