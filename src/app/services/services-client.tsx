@@ -2,16 +2,10 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { StatCounter } from "@/components/stat-counter";
 import { allCapabilities, capabilityCategories, type CapabilityCategory } from "@/lib/capabilities";
 import { useQuote } from "@/lib/quote-context";
 import { scrollToElement } from "@/lib/smooth-scroll";
-
-const stats = [
-  { value: "36+ Domains", label: "Across 4 specialized pillars" },
-  { value: "100% Attacker-Grade", label: "Senior researchers · Zero scanner noise", tone: "is-purple" },
-  { value: "Verified CVE Authors", label: "Original zero-day discovery lab", tone: "is-green" },
-  { value: "Audit-Ready", label: "ISO 27001 · SOC 2 · CERT-In · NIST" },
-] as const;
 
 export function ServicesClient() {
   const openQuote = useQuote();
@@ -104,12 +98,10 @@ export function ServicesClient() {
           </p>
 
           <div className="stat-band">
-            {stats.map((stat) => (
-              <div key={stat.label}>
-                <span className={`stat-value${"tone" in stat ? ` ${stat.tone}` : ""}`}>{stat.value}</span>
-                <span className="stat-label">{stat.label}</span>
-              </div>
-            ))}
+            <StatCounter end={36} suffix="+" label="Domains across 4 specialized pillars" />
+            <StatCounter end={10} suffix="+" label="Published CVEs, incl. CVSS 10.0 root RCE" tone="is-purple" />
+            <StatCounter end={100} suffix="+" label="Hall of Fame recognitions worldwide" tone="is-green" />
+            <StatCounter end={100} suffix="%" label="Manually validated findings" />
           </div>
         </div>
       </section>
@@ -208,7 +200,9 @@ export function ServicesClient() {
                       <span className="cap-method">{item.methodology.split("·")[0]?.trim()}</span>
                     </div>
 
-                    <h3>{item.title}</h3>
+                    <h3>
+                      <Link href={`/services/${item.id}`} className="cap-title-link">{item.title}</Link>
+                    </h3>
                     <p className="cap-headline">{item.headline}</p>
                     <p className="cap-desc">{item.description}</p>
 
@@ -232,7 +226,10 @@ export function ServicesClient() {
                     <button type="button" className="cap-scope-btn" onClick={() => openQuote(item.serviceValue)}>
                       Scope this domain ↗
                     </button>
-                    <Link href="/research" className="cap-cve-link">View related CVEs →</Link>
+                    <span style={{ display: "inline-flex", gap: "16px" }}>
+                      <Link href={`/services/${item.id}`} className="cap-cve-link">Full details →</Link>
+                      <Link href="/research" className="cap-cve-link">CVEs →</Link>
+                    </span>
                   </div>
                 </article>
               ))}

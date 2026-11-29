@@ -4,7 +4,16 @@ import { redirect } from "next/navigation";
 import { tryResolveDatabaseConnection } from "@/db/connection";
 import { describeDatabaseError, type DatabaseProblem } from "@/db/errors";
 import { hasAdminSession } from "@/lib/admin-auth";
-import { getLeads, getLeadStats, LEADS_PAGE_SIZE, parseLeadFilters, type Lead, type LeadFilters } from "@/lib/leads";
+import {
+  getLeadAnalytics,
+  getLeads,
+  getLeadStats,
+  LEADS_PAGE_SIZE,
+  parseLeadFilters,
+  type Lead,
+  type LeadAnalytics,
+  type LeadFilters,
+} from "@/lib/leads";
 import { leadStatuses, leadStatusLabel } from "@/lib/lead-status";
 import { serviceLabel, services } from "@/lib/services";
 import { quoteReference, siteConfig } from "@/lib/site-config";
@@ -63,11 +72,16 @@ export default async function AdminPage({
 
   const filters = parseLeadFilters(await searchParams);
 
-  let data: { stats: Awaited<ReturnType<typeof getLeadStats>>; rows: Lead[]; total: number } | null = null;
+  let data: {
+    stats: Awaited<ReturnType<typeof getLeadStats>>;
+    analytics: LeadAnalytics;
+    rows: Lead[];
+    total: number;
+  } | null = null;
   let problem: DatabaseProblem | null = null;
   try {
-    const [stats, list] = await Promise.all([getLeadStats(), getLeads(filters)]);
-    data = { stats, ...list };
+    const [stats, list, analytics] = await Promise.all([getLeadStats(), getLeads(filters), getLeadAnalytics()]);
+    data = { stats, analytics, ...list };
   } catch (error) {
     console.error("Leads dashboard couldn't load leads:", error instanceof Error ? error.message : error);
     problem = describeDatabaseError(error, tryResolveDatabaseConnection());
@@ -100,7 +114,9 @@ export default async function AdminPage({
     );
   }
 
-  const { stats, rows, total } = data;
+  const { stats, analytics, rows, total } = data;
+  const chartMax = Math.max(1, ...analytics.days.map((day) => day.count));
+  const serviceMax = Math.max(1, ...analytics.services.map((entry) => entry.count));
   const totalPages = Math.max(1, Math.ceil(total / LEADS_PAGE_SIZE));
   const hasFilters = Boolean(filters.q) || filters.status !== "all" || filters.service !== "all";
   const exportHref = filterHref({ ...filters, page: 1 }, {}).replace(/^\/admin/, "/admin/export");
@@ -144,6 +160,51 @@ export default async function AdminPage({
           <div className="border border-white/10 bg-white/[0.02] p-4">
             <span className="block font-mono text-[11px] uppercase tracking-[0.12em] text-zinc-500">Last 7 days</span>
             <span className="mt-2 block font-display text-3xl font-semibold tabular-nums">{stats.recent}</span>
+          </div>
+        </section>
+
+        <section aria-label="Lead analytics" className="analytics-grid">
+          <div className="analytics-panel">
+            <h2>Leads — last 14 days</h2>
+            <p className="analytics-sub">
+              {analytics.totalLast14Days} {analytics.totalLast14Days === 1 ? "lead" : "leads"} received in this period
+            </p>
+            {analytics.totalLast14Days === 0 ? (
+              <p className="analytics-empty">No leads in the last 14 days yet — the chart will fill in as quote requests arrive.</p>
+            ) : (
+              <div className="chart-bars" role="img" aria-label={`Lead volume per day for the last 14 days, ${analytics.totalLast14Days} leads in total`}>
+                {analytics.days.map((day) => (
+                  <div key={day.key} className={`chart-col${day.isToday ? " is-today" : ""}`} title={`${day.title}: ${day.count} ${day.count === 1 ? "lead" : "leads"}`}>
+                    <span className="chart-count">{day.count > 0 ? day.count : ""}</span>
+                    <span
+                      className="chart-fill"
+                      style={{ height: `${day.count === 0 ? 2 : Math.max(8, (day.count / chartMax) * 78)}px` }}
+                    />
+                    <span className="chart-day">{day.label}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="analytics-panel">
+            <h2>Leads by service</h2>
+            <p className="analytics-sub">All time · {stats.total} {stats.total === 1 ? "lead" : "leads"} in total</p>
+            {analytics.services.length === 0 ? (
+              <p className="analytics-empty">No leads yet. When visitors request quotes, the split by service will appear here.</p>
+            ) : (
+              <div className="service-bars">
+                {analytics.services.slice(0, 6).map((entry) => (
+                  <div key={entry.service} className="service-bar-row">
+                    <span className="service-bar-label">{serviceLabel(entry.service)}</span>
+                    <span className="service-bar-count">{entry.count}</span>
+                    <span className="service-bar-track">
+                      <span className="service-bar-fill" style={{ display: "block", width: `${(entry.count / serviceMax) * 100}%` }} />
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </section>
 
