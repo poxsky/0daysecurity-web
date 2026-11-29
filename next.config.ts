@@ -14,9 +14,9 @@ const toolbar = (sources: string) => (vercelPreview ? ` ${sources}` : "");
 const contentSecurityPolicy = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${toolbar("https://vercel.live")}`,
-  `style-src 'self' 'unsafe-inline'${toolbar("https://vercel.live")}`,
+  `style-src 'self' 'unsafe-inline' https://fonts.googleapis.com${toolbar("https://vercel.live")}`,
   `img-src 'self' data: blob:${toolbar("https://vercel.live https://vercel.com")}`,
-  `font-src 'self' data:${toolbar("https://vercel.live https://assets.vercel.com")}`,
+  `font-src 'self' data: https://fonts.gstatic.com${toolbar("https://vercel.live https://assets.vercel.com")}`,
   `connect-src 'self'${isDev ? " ws: wss:" : ""}${toolbar("https://vercel.live wss://ws-us3.pusher.com")}`,
   `frame-src 'self'${toolbar("https://vercel.live")}`,
   "object-src 'none'",
