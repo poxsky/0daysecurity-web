@@ -221,6 +221,7 @@ export function ServicesClient() {
               {filteredCapabilities.map((item) => (
                 <article
                   key={item.id}
+                  id={item.id}
                   style={{
                     background: "#080808",
                     border: "1px solid #1a1a1a",
@@ -230,6 +231,7 @@ export function ServicesClient() {
                     flexDirection: "column",
                     justifyContent: "space-between",
                     transition: "border-color .25s ease, transform .25s ease",
+                    scrollMarginTop: "150px",
                   }}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.borderColor = "rgba(222, 92, 255, 0.4)";

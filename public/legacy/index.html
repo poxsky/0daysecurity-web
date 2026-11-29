@@ -13197,6 +13197,14 @@ html {
       }
       html{scroll-behavior:smooth}
       @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+    
+      /* Service tabs: smooth animated entry + hover lift */
+      .tab-pane.active { animation: tabFadeUp .45s ease both; }
+      @keyframes tabFadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+      .tab-style-07 .feature-box { transition: transform .25s ease, box-shadow .25s ease; }
+      .tab-style-07 .feature-box:hover { transform: translateY(-4px); }
+      .nav-tabs .nav-link { transition: color .2s ease, border-color .2s ease; }
+      @media (prefers-reduced-motion: reduce) { .tab-pane.active { animation: none; } }
     </style>
 
     <!-- TODO: fonts on server -->
@@ -13253,7 +13261,7 @@ html {
                     <div class="col-6 col-lg-3 py-2"><div class="alt-font font-weight-700 text-extra-large">10+</div><div class="alt-font text-uppercase" style="font-size:12px; letter-spacing:1px; opacity:.7;">Published CVEs</div></div>
                     <div class="col-6 col-lg-3 py-2"><div class="alt-font font-weight-700 text-extra-large">100+</div><div class="alt-font text-uppercase" style="font-size:12px; letter-spacing:1px; opacity:.7;">Hall of Fame Recognitions</div></div>
                     <div class="col-6 col-lg-3 py-2"><div class="alt-font font-weight-700 text-extra-large">Google &middot; Webflow</div><div class="alt-font text-uppercase" style="font-size:12px; letter-spacing:1px; opacity:.7;">YesWeHack &amp; more</div></div>
-                    <div class="col-6 col-lg-3 py-2"><div class="alt-font font-weight-700 text-extra-large">THM Top 20</div><div class="alt-font font-weight-700 text-extra-large" style="font-size:12px; letter-spacing:1px; opacity:.7;">&nbsp;</div><div class="alt-font text-uppercase" style="font-size:12px; letter-spacing:1px; opacity:.7;">TryHackMe Global Top 0.01%</div></div>
+                    <div class="col-6 col-lg-3 py-2"><div class="alt-font font-weight-700 text-extra-large">THM Top 20</div><div class="alt-font text-uppercase" style="font-size:12px; letter-spacing:1px; opacity:.7;">TryHackMe Global Top 0.01%</div></div>
                 </div>
                 <div class="row"><div class="col-12 text-center pt-2"><a href="/research" class="alt-font text-uppercase" style="font-size:12px; letter-spacing:1px; color:#b388ff;">See our research &amp; CVE advisories &rarr;</a></div></div>
             </div>
@@ -13265,6 +13273,7 @@ html {
                 <div class="row pt-5 pb-4 justify-content-center">
                     <div class="col-12 text-center">
                         <h6 class="alt-font font-weight-700 text-uppercase text-white mb-0 letter-spacing-minus-1px">Services</h6>
+                        <p class="pt-2 mb-0"><a href="/services" class="alt-font text-uppercase" style="font-size:12px; letter-spacing:1px; color:#b388ff;">View all 36+ services &amp; domains &rarr;</a></p>
                     </div>
                 </div>
                 <div class="row services-row">
@@ -13360,7 +13369,13 @@ html {
                                     </div>
                                     <!-- end feature box item -->
                                 </div>
+                            </div><div class="row justify-content-center pt-4 pb-2">
+                            <div class="col-12 text-center">
+                                <a href="/services#red-purple-team" class="btn btn-outline-purple text-uppercase alt-font">View full details &rarr;</a>
+                                <a href="#quote" class="alt-font text-white text-uppercase font-weight-500 ps-3" style="font-size:13px; letter-spacing:1px;">Get a quote</a>
                             </div>
+                        </div>
+                        
                         </div>
                         <!-- end tab item -->
                         <!-- start tab item -->
@@ -13464,7 +13479,13 @@ html {
                                     </div>
                                     <!-- end feature box item -->
                                 </div>
+                            </div><div class="row justify-content-center pt-4 pb-2">
+                            <div class="col-12 text-center">
+                                <a href="/services#web-api-pentest" class="btn btn-outline-purple text-uppercase alt-font">View full details &rarr;</a>
+                                <a href="#quote" class="alt-font text-white text-uppercase font-weight-500 ps-3" style="font-size:13px; letter-spacing:1px;">Get a quote</a>
                             </div>
+                        </div>
+                        
                         </div>
 
                         <!-- end tab item -->
@@ -13592,8 +13613,14 @@ html {
                                     <!-- end feature box item -->
                                 </div>
                             </div>
+<div class="row justify-content-center pt-4 pb-2">
+                            <div class="col-12 text-center">
+                                <a href="/services#cloud-security-assessment" class="btn btn-outline-purple text-uppercase alt-font">View full details &rarr;</a>
+                                <a href="#quote" class="alt-font text-white text-uppercase font-weight-500 ps-3" style="font-size:13px; letter-spacing:1px;">Get a quote</a>
+                            </div>
                         </div>
-                        id="grcservice" class="tab-pane fade">
+                                                </div>
+                        <div id="grcservice" class="tab-pane fade">
                             <div class="row align-items-start">
                                 <div class="col-12 col-md-6 position-relative text-end md-margin-30px-bottom">
                                     <div class="container">
@@ -13683,7 +13710,13 @@ html {
                                     </div>
                                     <!-- end feature box item -->
                                 </div>
+                            </div><div class="row justify-content-center pt-4 pb-2">
+                            <div class="col-12 text-center">
+                                <a href="/services#grc-consulting" class="btn btn-outline-purple text-uppercase alt-font">View full details &rarr;</a>
+                                <a href="#quote" class="alt-font text-white text-uppercase font-weight-500 ps-3" style="font-size:13px; letter-spacing:1px;">Get a quote</a>
                             </div>
+                        </div>
+                        
                         </div>
                         
                         <!-- end grc tab item --><!-- end cloud tab item -->
