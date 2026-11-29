@@ -93,6 +93,16 @@ export const services: SecurityService[] = [
         description: "Hunt for signs that attackers are already inside your environment.",
         icon: "bugSearch",
       },
+      {
+        label: "Social Engineering & Phishing Simulation",
+        description: "Realistic pretexting, vishing and phishing tests that show how your people respond under pressure.",
+        icon: "users",
+      },
+      {
+        label: "Incident Response Readiness",
+        description: "Tabletop exercises, playbooks and readiness reviews so your team responds fast when a real incident hits.",
+        icon: "shieldCheck",
+      },
     ],
   },
   {
