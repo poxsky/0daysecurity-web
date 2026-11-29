@@ -10,13 +10,16 @@ const navLinks = [
   { id: "home", label: "Home", href: "/" },
   { id: "services", label: "Services", href: "/services" },
   { id: "research", label: "Research & CVEs", href: "/research" },
-  { id: "contact", label: "Contact", href: "/#quote" },
+  { id: "about", label: "About", href: "/about" },
+  { id: "contact", label: "Contact", href: "/contact" },
 ];
 const menuLinks = [
   { id: "home", label: "Home", href: "/" },
   { id: "services-overview", label: "Services Overview", href: "/#services" },
   { id: "services", label: "All Capabilities (36+ Domains)", href: "/services" },
   { id: "research", label: "Research Dossier & CVEs", href: "/research" },
+  { id: "about", label: "About & Leadership", href: "/about" },
+  { id: "contact", label: "Contact & Scoping", href: "/contact" },
   { id: "privacy", label: "Privacy Notice", href: "/privacy" },
 ];
 const SECTION_IDS = ["home", "services", "research", "clients", "about", "process", "why-us", "faq", "cta", "contact"];
@@ -32,18 +35,21 @@ export function SiteHeader({ onQuote }: { onQuote: () => void }) {
   const pathname = usePathname() ?? "/";
   // On inner pages the current page decides which link is highlighted; on the homepage
   // the section in view does (falling back to Contact at the very bottom).
-  const active =
-    pathname === "/services"
-      ? "services"
-      : pathname === "/research"
-        ? "research"
-        : pathname === "/privacy"
-          ? "privacy"
-          : pathname === "/"
-            ? atBottom
-              ? "contact"
-              : section
-            : section;
+  const active = pathname.startsWith("/services")
+    ? "services"
+    : pathname === "/research"
+      ? "research"
+      : pathname === "/about"
+        ? "about"
+        : pathname === "/contact"
+          ? "contact"
+          : pathname === "/privacy"
+            ? "privacy"
+            : pathname === "/"
+              ? atBottom
+                ? "contact"
+                : section
+              : section;
 
   // Header state follows the scroll position, measured at most once per frame.
   useEffect(() => {

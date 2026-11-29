@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { InnerShell } from "@/components/inner-shell";
 import { QuoteButton } from "@/components/quote-button";
+import { StatCounter } from "@/components/stat-counter";
 import { cveList, hallOfFameList } from "@/lib/research";
 import { revealDelay } from "@/lib/reveal";
 import { siteConfig } from "@/lib/site-config";
@@ -42,18 +43,9 @@ export default function ResearchPage() {
             credited CVEs, 100+ Hall of Fame recognitions, and researchers ranked among the world’s top offensive talent.
           </p>
           <div className="stat-band">
-            <div>
-              <span className="stat-value is-purple">10+ Published CVEs</span>
-              <span className="stat-label">Including CVSS 10.0 critical root RCE</span>
-            </div>
-            <div>
-              <span className="stat-value is-green">100+ Hall of Fames</span>
-              <span className="stat-label">Google · Webflow · YesWeHack & more</span>
-            </div>
-            <div>
-              <span className="stat-value">THM Global Top 20</span>
-              <span className="stat-label">Top 0.01% among global ethical hackers</span>
-            </div>
+            <StatCounter end={10} suffix="+" label="Published CVEs, incl. CVSS 10.0 root RCE" tone="is-purple" />
+            <StatCounter end={100} suffix="+" label="Hall of Fames — Google · Webflow · YesWeHack" tone="is-green" />
+            <StatCounter end={20} prefix="Top " label="TryHackMe global — top 0.01% of hackers" />
           </div>
         </div>
       </section>

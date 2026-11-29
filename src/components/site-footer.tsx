@@ -1,13 +1,16 @@
 "use client";
 
+import Link from "next/link";
+
 import { services } from "@/lib/services";
 import { siteConfig } from "@/lib/site-config";
 
 const companyLinks = [
   { href: "/services", label: "Capabilities Directory (36+ Domains)" },
   { href: "/research", label: "Research & Track Record" },
+  { href: "/about", label: "About us" },
   { href: "/research#founder", label: "Leadership Dossier" },
-  { href: "/#services", label: "Services overview" },
+  { href: "/contact", label: "Contact & Scoping" },
   { href: "/privacy", label: "Privacy notice" },
 ];
 
@@ -82,14 +85,14 @@ export function SiteFooter({ onQuote, onTerminal, onService }: SiteFooterProps) 
                       {service.short}
                     </a>
                   ) : (
-                    <a href={`/services#${serviceAnchors[service.id] ?? ""}`}>{service.short}</a>
+                    <Link href={`/services#${serviceAnchors[service.id] ?? ""}`}>{service.short}</Link>
                   )}
                 </li>
               ))}
               <li style={{ marginTop: "10px", paddingTop: "8px", borderTop: "1px solid #1c1c1c" }}>
-                <a href="/services" style={{ color: "#de5cff", fontSize: "13px", fontWeight: 600 }}>
+                <Link href="/services" style={{ color: "#de5cff", fontSize: "13px", fontWeight: 600 }}>
                   All 36+ Domains Directory →
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -98,7 +101,7 @@ export function SiteFooter({ onQuote, onTerminal, onService }: SiteFooterProps) 
             <ul>
               {companyLinks.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href}>{link.label}</a>
+                  <Link href={link.href}>{link.label}</Link>
                 </li>
               ))}
             </ul>
@@ -107,7 +110,7 @@ export function SiteFooter({ onQuote, onTerminal, onService }: SiteFooterProps) 
             <h3>Trust</h3>
             <ul>
               <li><a href="/.well-known/security.txt">Responsible disclosure</a></li>
-              <li><a href="/privacy">Privacy notice</a></li>
+              <li><Link href="/privacy">Privacy notice</Link></li>
             </ul>
           </div>
         </nav>
