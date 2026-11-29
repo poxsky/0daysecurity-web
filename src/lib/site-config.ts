@@ -30,7 +30,7 @@ export const siteConfig = {
   description:
     "0DAY Security: Offensive security firm led by Anmol Singh Rajput. 10+ CVEs, 100+ Hall of Fame recognitions (Google, Webflow, YesWeHack), VAPT, Red Teaming, Cloud Security & CERT-In compliance audits.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://0daysecurity.tech").replace(/\/+$/, ""),
-  phone: { display: "+91 73094 25990", href: "tel:+917309425990" },
+  phone: { display: "+91 73094 35990", href: "tel:+917309435990" },
   email: "anmol@0daysecurity.tech",
   emailSubject: "0DAY Security Quote Request",
   referencePrefix: "0DAY",
