@@ -6,7 +6,7 @@ type AdminHeaderProps = { section: "leads" | "status"; exportHref?: string };
 
 export function AdminHeader({ section, exportHref }: AdminHeaderProps) {
   return (
-    <header className="sticky top-0 z-10 border-b border-white/10 bg-black/90 backdrop-blur">
+    <header className="sticky top-0 z-10 border-b border-brand/25 bg-black/90 shadow-[0_10px_40px_rgba(0,0,0,0.55)] backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-4">
         <div className="flex min-w-0 items-baseline gap-3">
           <a href="/" className="truncate font-logo text-xl font-bold tracking-tight sm:text-2xl">

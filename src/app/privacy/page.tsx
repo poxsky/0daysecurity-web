@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import type { ReactNode } from "react";
+import { InnerShell } from "@/components/inner-shell";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -11,11 +11,7 @@ export const metadata: Metadata = {
 
 const LAST_UPDATED = "7 October 2026";
 
-const email = (
-  <a href={`mailto:${siteConfig.email}`} className="text-white underline underline-offset-4 hover:text-brand">
-    {siteConfig.email}
-  </a>
-);
+const email = <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>;
 
 const sections: { title: string; body: ReactNode }[] = [
   {
@@ -139,10 +135,8 @@ const sections: { title: string; body: ReactNode }[] = [
     body: (
       <p>
         Questions about this notice or your personal data? Email {email} or call{" "}
-        <a href={siteConfig.phone.href} className="text-white underline underline-offset-4 hover:text-brand">
-          {siteConfig.phone.display}
-        </a>
-        .
+        <a href={siteConfig.phone.href}>{siteConfig.phone.display}</a>.
+
       </p>
     ),
   },
@@ -150,34 +144,33 @@ const sections: { title: string; body: ReactNode }[] = [
 
 export default function PrivacyPage() {
   return (
-    <div className="doc-shell min-h-screen bg-black text-white">
-      <header className="border-b border-white/10">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-5 py-5">
-          <Link href="/" className="font-logo text-2xl font-bold tracking-tight">
-            {siteConfig.name}
-          </Link>
-          <Link href="/" className="font-mono text-xs text-zinc-400 transition hover:text-white">
-            ← Back to website
-          </Link>
+    <InnerShell>
+      <section className="page-hero">
+        <div className="doc-inner">
+          <span className="page-badge">
+            <span className="live-dot" aria-hidden="true" />
+            Legal
+          </span>
+          <h1 className="page-title">Privacy notice</h1>
+          <p className="page-lead">
+            How {siteConfig.name} collects, uses and protects personal data submitted through this website.
+          </p>
+          <p className="doc-updated">Last updated: {LAST_UPDATED}</p>
         </div>
-      </header>
+      </section>
 
-      <main className="mx-auto max-w-3xl px-5 pb-24 pt-14">
-        <p className="font-mono text-[11px] tracking-[0.18em] text-brand">LEGAL</p>
-        <h1 className="mt-3 font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl">Privacy notice</h1>
-        <p className="mt-4 font-mono text-xs text-zinc-500">Last updated: {LAST_UPDATED}</p>
-
-        <div className="mt-12 space-y-12">
-          {sections.map((section) => (
-            <section key={section.title}>
-              <h2 className="font-display text-xl font-semibold tracking-tight">{section.title}</h2>
-              <div className="mt-4 space-y-4 text-[15.5px] leading-7 text-zinc-300 [&_li]:mt-2 [&_li]:pl-1 [&_strong]:font-medium [&_strong]:text-white [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:marker:text-brand">
-                {section.body}
-              </div>
-            </section>
-          ))}
+      <div className="page-body-section">
+        <div className="doc-inner">
+          <div className="doc-sections">
+            {sections.map((section) => (
+              <section key={section.title} className="doc-section" data-reveal>
+                <h2>{section.title}</h2>
+                <div className="doc-section-body">{section.body}</div>
+              </section>
+            ))}
+          </div>
         </div>
-      </main>
-    </div>
+      </div>
+    </InnerShell>
   );
 }

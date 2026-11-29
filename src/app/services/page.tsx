@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ServicesClient } from "@/app/services/services-client";
+import { InnerShell } from "@/components/inner-shell";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -18,5 +19,9 @@ export const metadata: Metadata = {
 };
 
 export default function ServicesPage() {
-  return <ServicesClient />;
+  return (
+    <InnerShell>
+      <ServicesClient />
+    </InnerShell>
+  );
 }
