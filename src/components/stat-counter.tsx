@@ -35,9 +35,11 @@ export function StatCounter({
         const duration = 1400;
         const startedAt = performance.now();
         const tick = (now: number) => {
-          const progress = Math.min((now - startedAt) / duration, 1);
+          // Clamped both ways: animation-frame timestamps can briefly predate the start
+          // time on some browsers, which would otherwise count below zero.
+          const progress = Math.min(Math.max((now - startedAt) / duration, 0), 1);
           // Ease out so the number lands softly instead of stopping abruptly.
-          setValue(Math.round(end * (1 - Math.pow(1 - progress, 3))));
+          setValue(Math.min(end, Math.max(0, Math.round(end * (1 - Math.pow(1 - progress, 3))))));
           if (progress < 1) frame = window.requestAnimationFrame(tick);
         };
         setValue(0);
